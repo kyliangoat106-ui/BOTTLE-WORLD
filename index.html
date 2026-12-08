@@ -404,7 +404,6 @@ button {
     align-items: center;
     justify-content: center;
     padding: 15px;
-    font-size: 64px;
 }
 
 .product-image img {
@@ -669,7 +668,7 @@ footer .logo {
         <div class="nav-actions">
             <select class="language" id="languageSelect">
                 <option value="uz">🇺🇿 UZ</option>
-                <option value="ru">🇷🇺 RU</option>
+                <option value="ru" selected>🇷🇺 RU</option>
                 <option value="en">🇬🇧 EN</option>
             </select>
 
@@ -750,8 +749,8 @@ footer .logo {
     </div>
 
     <div class="filters">
-        <button class="filter-btn active" data-filter="all" data-i="filterAll">Barchasi</button>
-        <button class="filter-btn" data-filter="bottle" data-i="filterBottle">Butilkalar</button>
+        <button class="filter-btn" data-filter="all" data-i="filterAll">Barchasi</button>
+        <button class="filter-btn active" data-filter="bottle" data-i="filterBottle">Butilkalar</button>
         <button class="filter-btn" data-filter="cap" data-i="filterCap">Kapsulalar va qopqoqlar</button>
     </div>
 
@@ -817,22 +816,18 @@ footer .logo {
 </div>
 
 <script>
-let currentLang = "uz";
-let currentFilter = "all";
+let currentLang = "ru";
+let currentFilter = "bottle";
 
-/* 1. HERO SLIDER */
+/* 1. HERO SLIDER (rasm fayllaringiz nomini shu yerga qo'ying: masalan "butilka.png", "kapsula.png") */
 const heroSlides = [
     {
-        img: "https://via.placeholder.com/210x210/ffffff/7057ff?text=Kapsula",
-        title: { uz: "PET Preforma (Kapsula)", ru: "ПЭТ Преформа", en: "PET Preform" }
-    },
-    {
-        img: "https://via.placeholder.com/210x210/ffffff/7057ff?text=Qopqoq",
-        title: { uz: "Perforatsiyali Qopqoq", ru: "Крышка с перфорацией", en: "Perforated Cap" }
-    },
-    {
-        img: "https://via.placeholder.com/210x210/ffffff/7057ff?text=Butilka",
+        img: "butilka.png",
         title: { uz: "Plastik Butilka", ru: "Пластиковая бутылка", en: "Plastic Bottle" }
+    },
+    {
+        img: "kapsula.png",
+        title: { uz: "PET Preforma (Kapsula)", ru: "ПЭТ Преформа", en: "PET Preform" }
     }
 ];
 
@@ -854,18 +849,18 @@ function updateSlide(index) {
 slideImg.src = heroSlides[0].img;
 slideTitle.textContent = heroSlides[0].title[currentLang];
 
-let slideInterval = setInterval(() => updateSlide(currentSlide + 1), 5000);
+let slideInterval = setInterval(() => updateSlide(currentSlide + 1), 3000);
 
 document.getElementById("heroPrev").addEventListener("click", () => {
     clearInterval(slideInterval);
     updateSlide(currentSlide - 1);
-    slideInterval = setInterval(() => updateSlide(currentSlide + 1), 5000);
+    slideInterval = setInterval(() => updateSlide(currentSlide + 1), 3000);
 });
 
 document.getElementById("heroNext").addEventListener("click", () => {
     clearInterval(slideInterval);
     updateSlide(currentSlide + 1);
-    slideInterval = setInterval(() => updateSlide(currentSlide + 1), 5000);
+    slideInterval = setInterval(() => updateSlide(currentSlide + 1), 3000);
 });
 
 /* 2. MAHSULOTLAR RO'YXATI */
@@ -873,7 +868,7 @@ const productsData = [
     {
         id: 1,
         type: "bottle",
-        icon: "🧴",
+        img: "water-bottle.png",
         volume: "0.5 L - 1.5 L",
         material: "100% Birlamchi PET",
         title: { uz: "Standart Suv Butilkasi", ru: "Стандартная бутылка для воды", en: "Standard Water Bottle" },
@@ -883,7 +878,7 @@ const productsData = [
     {
         id: 2,
         type: "bottle",
-        icon: "🫙",
+        img: "jug.png",
         volume: "5 L - 10 L",
         material: "Yuqori zichlikdagi PET",
         title: { uz: "Katta Hajmli Kanistr", ru: "Крупногабаритная канистра", en: "Large Capacity Jug" },
@@ -892,38 +887,8 @@ const productsData = [
     },
     {
         id: 3,
-        type: "cap",
-        icon: "🔵",
-        volume: "28 mm / 30 mm",
-        material: "HDPE (Yuqori zichlikdagi polietilen)",
-        title: { uz: "Plombali Standart Qopqoq", ru: "Стандартная крышка с пломбой", en: "Tamper-Evident Standard Cap" },
-        desc: { uz: "Ichimliklarni havo kirishidan himoyalovchi himoya halqali qopqoq.", ru: "Крышка с защитным кольцом для герметичного хранения напитков.", en: "Cap with security ring for airtight storage of beverages." },
-        usage: { uz: "0.5L dan 2L gacha bo'lgan butilkalar uchun.", ru: "Для бутылок объемом от 0.5 л до 2 л.", en: "For bottles from 0.5L to 2L." }
-    },
-    {
-        id: 4,
-        type: "cap",
-        icon: "🟢",
-        volume: "38 mm / 48 mm",
-        material: "PP / HDPE",
-        title: { uz: "Tutqichli Qopqoq (5L)", ru: "Крышка с ручкой (5л)", en: "Handle Cap (5L)" },
-        desc: { uz: "Katta idishlarni ko'tarishni osonlashtiruvchi mustahkam tutqichli qopqoq.", ru: "Прочная крышка с ручкой для удобной переноски больших бутылей.", en: "Sturdy handle cap for easy carrying of large bottles." },
-        usage: { uz: "5L va 10L hajmli butilkalar uchun.", ru: "Для бутылок объемом 5 и 10 литров.", en: "For 5L and 10L bottles." }
-    },
-    {
-        id: 5,
-        type: "cap",
-        icon: "🧪",
-        volume: "18g - 85g",
-        material: "PET Preforma",
-        title: { uz: "PET Preforma (Kapsula)", ru: "ПЭТ Преформа (Капсула)", en: "PET Preform (Capsule)" },
-        desc: { uz: "Turli o'lchamdagi butilkalarni puflab chiqarish uchun tayyor xomashyo.", ru: "Заготовка для выдува пластиковых бутылок различного объема.", en: "Preform blank for blow-molding plastic bottles of various volumes." },
-        usage: { uz: "Butilka ishlab chiqarish liniyalari.", ru: "Линии по производству бутылок.", en: "Bottle manufacturing lines." }
-    },
-    {
-        id: 6,
         type: "bottle",
-        icon: "🍶",
+        img: "oil-bottle.png",
         volume: "1 L",
         material: "Shaffof PET",
         title: { uz: "O'simlik Yog'i Butilkasi", ru: "Бутылка для растительного масла", en: "Cooking Oil Bottle" },
@@ -931,24 +896,34 @@ const productsData = [
         usage: { uz: "Kungaboqar va paxta yog'lari.", ru: "Подсолнечное и хлопковое масло.", en: "Sunflower and cottonseed oils." }
     },
     {
-        id: 7,
-        type: "cap",
-        icon: "🔴",
-        volume: "28 mm",
-        material: "PP (Polipropilen)",
-        title: { uz: "Sport Qopqoq (Push-Pull)", ru: "Спортивная крышка (Push-Pull)", en: "Sport Cap (Push-Pull)" },
-        desc: { uz: "Sport ichimliklari va bolalar suvi uchun qulay ochilib-yopiluvchi qopqoq.", ru: "Удобная выдвижная крышка для спортивных напитков и детской воды.", en: "Convenient push-pull cap for sports drinks and kids' water." },
-        usage: { uz: "Sport suvlari va energetik ichimliklar.", ru: "Спортивная вода и энергетики.", en: "Sports water and energy drinks." }
-    },
-    {
-        id: 8,
+        id: 4,
         type: "bottle",
-        icon: "🧴",
+        img: "chemical-bottle.png",
         volume: "250 ml - 500 ml",
         material: "HDPE / PET",
         title: { uz: "Maishiy Kimyo Idishi", ru: "Флакон для бытовой химии", en: "Household Chemical Bottle" },
         desc: { uz: "Yuvish vositalari va antiseptiklar uchun kimyoviy chidamli idish.", ru: "Химически стойкий флакон для моющих средств и антисептиков.", en: "Chemically resistant bottle for detergents and antiseptics." },
         usage: { uz: "Suyuq sovun, shampun va tozalash vositalari.", ru: "Жидкое мыло, шампуни и чистящие средства.", en: "Liquid soap, shampoos, and cleaning agents." }
+    },
+    {
+        id: 5,
+        type: "cap",
+        img: "cap-standard.png",
+        volume: "28 mm / 30 mm",
+        material: "HDPE",
+        title: { uz: "Perforatsiyali Tiqin Qopqoq", ru: "Крышка укупорочная с перфорацией", en: "Perforated Closure Cap" },
+        desc: { uz: "PET preforma uchun perforatsiyali mustahkam tiqin qopqoq.", ru: "Укупорочная крышка с перфорацией для ПЭТ преформы.", en: "Perforated closure cap for PET preforms." },
+        usage: { uz: "Ichimliklar va suv butilkalari.", ru: "Напитки и бутылки с водой.", en: "Beverages and water bottles." }
+    },
+    {
+        id: 6,
+        type: "cap",
+        img: "preform.png",
+        volume: "18g - 85g",
+        material: "PET Preforma",
+        title: { uz: "PET Preforma", ru: "ПЭТ Преформа", en: "PET Preform" },
+        desc: { uz: "Birlamchi PET granulyatdan tayyorlangan preforma.", ru: "Преформа из первичного ПЭТ гранулята.", en: "Preform made from virgin PET granulate." },
+        usage: { uz: "Butilka ishlab chiqarish liniyalari.", ru: "Линии по производству бутылок.", en: "Bottle manufacturing lines." }
     }
 ];
 
@@ -1066,7 +1041,7 @@ function renderProducts() {
 
     productsContainer.innerHTML = filtered.map(item => `
         <div class="product-card">
-            <div class="product-image">${item.icon}</div>
+            <div class="product-image"><img src="${item.img}" alt="${item.title[currentLang]}"></div>
             <div class="product-info">
                 <span class="product-type">${item.type === "bottle" ? t.typeBottle : t.typeCap}</span>
                 <h3>${item.title[currentLang]}</h3>
@@ -1109,8 +1084,8 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 searchInput.addEventListener("input", renderProducts);
 
 /* 7. TILNI O'ZGARTIRISH */
-document.getElementById("languageSelect").addEventListener("change", (e) => {
-    currentLang = e.target.value;
+function applyLanguage(lang) {
+    currentLang = lang;
     const t = translations[currentLang];
 
     document.querySelectorAll("[data-i]").forEach(el => {
@@ -1121,6 +1096,10 @@ document.getElementById("languageSelect").addEventListener("change", (e) => {
     searchInput.placeholder = t.searchPlaceholder;
     slideTitle.textContent = heroSlides[currentSlide].title[currentLang];
     renderProducts();
+}
+
+document.getElementById("languageSelect").addEventListener("change", (e) => {
+    applyLanguage(e.target.value);
 });
 
 /* 8. TUNGI / KUNDUZGI REJIM */
@@ -1151,7 +1130,7 @@ videoInput.addEventListener("change", (e) => {
     }
 });
 
-renderProducts();
+applyLanguage("ru");
 </script>
 </body>
 </html>
