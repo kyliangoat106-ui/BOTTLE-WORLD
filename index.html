@@ -1,6 +1,3 @@
-Hammasi bitta tayyor HTML fayl ichida jamlandi (kodingizning o'zi saqlangan, faqat binafsha blok ichidagi **Kapsula → Qopqoq → Bakalashka** har 5 sekundda aylanadigan qilib qo'shildi):
-
-```html
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -211,6 +208,7 @@ button {
     position: absolute;
     border: 1px solid rgba(255,255,255,.3);
     border-radius: 50%;
+    pointer-events: none;
 }
 
 .hero-visual::before {
@@ -223,119 +221,77 @@ button {
     height: 240px;
 }
 
-/* AYLANUVCHI 3 TA SHAKL (KAPSULA -> QOPQOQ -> BAKALASHKA) */
-.hero-item {
-    position: relative;
-    z-index: 2;
-    transition: transform 0.7s ease, opacity 0.4s ease;
-    transform: rotate(-10deg);
+/* STRELKALAR */
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.25s;
 }
 
-.hero-item.spin {
-    transform: rotate(350deg) scale(0.85);
+.hero-arrow:hover {
+    background: rgba(255, 255, 255, 0.45);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.hero-arrow.prev {
+    left: 16px;
+}
+
+.hero-arrow.next {
+    right: 16px;
+}
+
+/* RASM VA AYLANISH ANIMATSIYASI */
+.hero-slide-box {
+    position: relative;
+    z-index: 2;
+    width: 240px;
+    height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s ease, opacity 0.35s ease;
+    transform: rotate(-8deg) scale(1);
+    opacity: 1;
+}
+
+.hero-slide-box.spin {
+    transform: rotate(172deg) scale(0.75);
     opacity: 0;
 }
 
-/* 1. KAPSULA */
-.shape-capsule {
-    width: 44px;
-    height: 155px;
-    background: linear-gradient(90deg, #e0e7ff, #a5b4fc, #eef2ff);
-    border-radius: 6px 6px 24px 24px;
-    box-shadow: 15px 20px 35px rgba(0,0,0,.22);
+.hero-slide-box img {
+    width: 210px;
+    height: 210px;
+    object-fit: contain;
+    border-radius: 20px;
+    filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.28));
 }
 
-.shape-capsule::before {
-    content: "";
-    position: absolute;
-    width: 50px;
-    height: 14px;
-    top: -12px;
-    left: -3px;
-    border-radius: 4px;
-    background: #c7d2fe;
-    border-bottom: 3px solid #6366f1;
-}
-
-.shape-capsule::after {
-    content: "KAPSULA";
-    position: absolute;
-    left: 50%;
-    top: 68px;
-    transform: translateX(-50%) rotate(-90deg);
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    color: #4f46e5;
-}
-
-/* 2. QOPQOQ */
-.shape-cap {
-    width: 115px;
-    height: 85px;
-    background: linear-gradient(90deg, #251b85, #4635d6, #2b1f99);
-    border-radius: 18px 18px 8px 8px;
-    box-shadow: 18px 22px 38px rgba(0,0,0,.25);
-}
-
-.shape-cap::before {
-    content: "";
-    position: absolute;
-    bottom: -10px;
-    left: -4px;
-    width: 123px;
-    height: 12px;
-    background: #1e156e;
-    border-radius: 4px;
-    border-top: 2px dashed rgba(255,255,255,.4);
-}
-
-.shape-cap::after {
-    content: "QOPQOQ";
-    position: absolute;
-    left: 0;
-    top: 32px;
-    width: 100%;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
+.hero-slide-title {
+    margin-top: 12px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
     color: #ffffff;
-}
-
-/* 3. BAKALASHKA */
-.shape-bottle {
-    width: 110px;
-    height: 230px;
-    background: linear-gradient(90deg, #f5f5ff, #b9c9ff, #f9faff);
-    border-radius: 24px 24px 30px 30px;
-    box-shadow: 20px 25px 40px rgba(0,0,0,.2);
-    opacity: .95;
-}
-
-.shape-bottle::before {
-    content: "";
-    position: absolute;
-    width: 40px;
-    height: 35px;
-    top: -30px;
-    left: 35px;
-    border-radius: 7px 7px 2px 2px;
-    background: #3225a6;
-}
-
-.shape-bottle::after {
-    content: "BOTTLE";
-    position: absolute;
-    left: 0;
-    top: 90px;
-    width: 100%;
-    padding: 13px 0;
-    text-align: center;
+    padding: 6px 16px;
+    border-radius: 20px;
     font-size: 13px;
-    font-weight: 900;
-    color: #5644bd;
-    background: rgba(255,255,255,.65);
+    font-weight: bold;
+    letter-spacing: 0.5px;
 }
 
 /* STATS */
@@ -749,7 +705,12 @@ footer .logo {
     }
 
     .hero-visual {
-        height: 280px;
+        height: 290px;
+    }
+
+    .hero-slide-box img {
+        width: 170px;
+        height: 170px;
     }
 
     .stats {
@@ -847,7 +808,14 @@ footer .logo {
         </div>
 
         <div class="hero-visual">
-            <div class="hero-item shape-capsule" id="heroShowcase"></div>
+            <button type="button" class="hero-arrow prev" id="heroPrev" title="Oldingi">&#8249;</button>
+
+            <div class="hero-slide-box" id="heroSlideBox">
+                <img id="heroSlideImg" src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600" alt="Kapsula">
+                <span class="hero-slide-title" id="heroSlideTitle">Kapsula</span>
+            </div>
+
+            <button type="button" class="hero-arrow next" id="heroNext" title="Keyingi">&#8250;</button>
         </div>
 
     </div>
@@ -1054,22 +1022,70 @@ footer .logo {
 </div>
 
 <script>
+let currentLang = "uz";
+let currentFilter = "all";
 
-/* HERO SHOWCASE: 1-Kapsula, 2-Qopqoq, 3-Bakalashka (har 5 sekundda) */
-const heroShowcase = document.getElementById("heroShowcase");
-const heroShapes = ["shape-capsule", "shape-cap", "shape-bottle"];
-let shapeIndex = 0;
+/* HERO SLIDER: 1-Kapsula, 2-Qopqoq, 3-Bakalashka (har 5 sekundda + strelkalar) */
+/* SHU YERDAGI "img" QISMIGA O'ZINGIZNING RASMLARINGIZNI QO'YISHINGIZ MUMKIN */
+const heroSlides = [
+    {
+        img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600",
+        title: { uz: "Kapsula", ru: "Капсула", en: "Preform" }
+    },
+    {
+        img: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600",
+        title: { uz: "Qopqoq", ru: "Крышка", en: "Cap" }
+    },
+    {
+        img: "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=600",
+        title: { uz: "Bakalashka", ru: "Бутылка", en: "Bottle" }
+    }
+];
 
-if (heroShowcase) {
-    setInterval(() => {
-        heroShowcase.classList.add("spin");
+let heroIndex = 0;
+let isAnimating = false;
+const heroSlideBox = document.getElementById("heroSlideBox");
+const heroSlideImg = document.getElementById("heroSlideImg");
+const heroSlideTitle = document.getElementById("heroSlideTitle");
+const heroPrev = document.getElementById("heroPrev");
+const heroNext = document.getElementById("heroNext");
 
-        setTimeout(() => {
-            shapeIndex = (shapeIndex + 1) % heroShapes.length;
-            heroShowcase.className = "hero-item " + heroShapes[shapeIndex];
-        }, 400);
+function changeHeroSlide(newIndex) {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    heroSlideBox.classList.add("spin");
+
+    setTimeout(() => {
+        heroIndex = (newIndex + heroSlides.length) % heroSlides.length;
+        heroSlideImg.src = heroSlides[heroIndex].img;
+        heroSlideImg.alt = heroSlides[heroIndex].title[currentLang];
+        heroSlideTitle.textContent = heroSlides[heroIndex].title[currentLang];
+        heroSlideBox.classList.remove("spin");
+        isAnimating = false;
+    }, 350);
+}
+
+let heroTimer = setInterval(() => {
+    changeHeroSlide(heroIndex + 1);
+}, 5000);
+
+function resetHeroTimer() {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => {
+        changeHeroSlide(heroIndex + 1);
     }, 5000);
 }
+
+heroPrev.addEventListener("click", () => {
+    changeHeroSlide(heroIndex - 1);
+    resetHeroTimer();
+});
+
+heroNext.addEventListener("click", () => {
+    changeHeroSlide(heroIndex + 1);
+    resetHeroTimer();
+});
 
 /* TRANSLATIONS */
 
@@ -1388,9 +1404,6 @@ const products = [
     }
 ];
 
-let currentLang = "uz";
-let currentFilter = "all";
-
 const productsContainer = document.getElementById("productsContainer");
 const searchInput = document.getElementById("searchInput");
 const languageSelect = document.getElementById("languageSelect");
@@ -1441,6 +1454,7 @@ function updateLanguage(lang) {
         }
     });
 
+    heroSlideTitle.textContent = heroSlides[heroIndex].title[currentLang];
     searchInput.placeholder = t.search;
     renderProducts();
 }
@@ -1516,5 +1530,3 @@ renderProducts();
 
 </body>
 </html>
-
-```
