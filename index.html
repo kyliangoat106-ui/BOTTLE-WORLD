@@ -407,6 +407,7 @@ button {
     color: var(--muted);
     font-weight: bold;
     font-size: 14px;
+    text-align: center;
 }
 
 .product-image img {
@@ -691,11 +692,11 @@ footer .logo {
             </span>
 
             <h1 data-i="heroTitle">
-                Butilkalar va kapsulalar <span>dunyosi.</span>
+                Butilkalar va <span>ПЭТ-преформы.</span>
             </h1>
 
             <p class="hero-description" data-i="heroDesc">
-                Turli xil plastik butilkalar, zamonaviy qopqoqlar va
+                Turli xil plastik butilkalar, ПЭТ-преформы, qopqoqlar va
                 sifatli qadoqlash mahsulotlari bilan tanishing.
             </p>
 
@@ -708,8 +709,8 @@ footer .logo {
             <button type="button" class="hero-arrow prev" id="heroPrev" title="Oldingi">&#8249;</button>
 
             <div class="hero-slide-box" id="heroSlideBox">
-                <img id="heroSlideImg" src="" alt="Kapsula">
-                <span class="hero-slide-title" id="heroSlideTitle">Kapsula</span>
+                <img id="heroSlideImg" src="" alt="ПЭТ-преформы">
+                <span class="hero-slide-title" id="heroSlideTitle">ПЭТ-преформы</span>
             </div>
 
             <button type="button" class="hero-arrow next" id="heroNext" title="Keyingi">&#8250;</button>
@@ -752,9 +753,9 @@ footer .logo {
     </div>
 
     <div class="filters">
-        <button class="filter-btn" data-filter="all" data-i="filterAll">Barchasi</button>
-        <button class="filter-btn active" data-filter="bottle" data-i="filterBottle">Butilkalar</button>
-        <button class="filter-btn" data-filter="capsule" data-i="filterCapsule">Kapsulalar</button>
+        <button class="filter-btn active" data-filter="all" data-i="filterAll">Barchasi</button>
+        <button class="filter-btn" data-filter="capsule" data-i="filterCapsule">ПЭТ-преформы</button>
+        <button class="filter-btn" data-filter="bottle" data-i="filterBottle">Butilkalar</button>
         <button class="filter-btn" data-filter="cap" data-i="filterCap">Qopqoqlar</button>
         <button class="filter-btn" data-filter="handle" data-i="filterHandle">Ruchkalar</button>
     </div>
@@ -822,12 +823,12 @@ footer .logo {
 
 <script>
 let currentLang = "ru";
-let currentFilter = "bottle";
+let currentFilter = "all";
 
 const heroSlides = [
     {
         img: "",
-        title: "Kapsula"
+        title: "ПЭТ-преформы"
     },
     {
         img: "",
@@ -842,6 +843,17 @@ const heroSlides = [
 const products = [
     {
         id: 1,
+        category: "capsule",
+        type: "ПЭТ-ПРЕФОРМЫ",
+        title: "ПЭТ-преформы 28 мм / 30 мм",
+        volume: "28 mm / 30 mm",
+        description: "Butilka shakllantirish uchun yuqori aniqlikdagi PET preforma.",
+        material: "Birlamchi PET",
+        usage: "Ichimlik va yog' butilkalari",
+        img: ""
+    },
+    {
+        id: 2,
         category: "bottle",
         type: "BUTILKA",
         title: "Standart suv butilkasi",
@@ -852,7 +864,7 @@ const products = [
         img: ""
     },
     {
-        id: 2,
+        id: 3,
         category: "bottle",
         type: "BUTILKA",
         title: "Katta hajmli kanistr",
@@ -860,17 +872,6 @@ const products = [
         description: "Toza ichimlik suvi va o'simlik yog'i uchun tutqichli qulay idish.",
         material: "PET / HDPE",
         usage: "Suv va yog' mahsulotlari",
-        img: ""
-    },
-    {
-        id: 3,
-        category: "capsule",
-        type: "KAPSULA",
-        title: "PET preforma kapsula",
-        volume: "28 mm / 30 mm",
-        description: "Butilka shakllantirish uchun yuqori aniqlikdagi PET preforma.",
-        material: "Birlamchi PET",
-        usage: "Ichimlik va yog' butilkalari",
         img: ""
     },
     {
@@ -904,8 +905,8 @@ const translations = {
         navProducts: "Mahsulotlar",
         navVideo: "Video",
         heroLabel: "Dream Plast Industry",
-        heroTitle: "Butilkalar va kapsulalar <span>dunyosi.</span>",
-        heroDesc: "Turli xil plastik butilkalar, zamonaviy qopqoqlar va sifatli qadoqlash mahsulotlari bilan tanishing.",
+        heroTitle: "Butilkalar va <span>ПЭТ-преформы.</span>",
+        heroDesc: "Turli xil plastik butilkalar, ПЭТ-преформы, zamonaviy qopqoqlar va sifatli qadoqlash mahsulotlari bilan tanishing.",
         heroBtn: "Mahsulotlarni ko'rish →",
         stat1: "Mahsulot turlari",
         stat2: "Qo'llab-quvvatlanadigan tillar",
@@ -913,8 +914,8 @@ const translations = {
         productsTitle: "Bizning mahsulotlar",
         productsDesc: "Barcha mahsulotlar bilan tanishing.",
         filterAll: "Barchasi",
+        filterCapsule: "ПЭТ-преформы",
         filterBottle: "Butilkalar",
-        filterCapsule: "Kapsulalar",
         filterCap: "Qopqoqlar",
         filterHandle: "Ruchkalar",
         videoTitle: "Video galereya",
@@ -935,8 +936,8 @@ const translations = {
         navProducts: "Продукция",
         navVideo: "Видео",
         heroLabel: "Dream Plast Industry",
-        heroTitle: "Мир бутылок и <span>капсул.</span>",
-        heroDesc: "Ознакомьтесь с ассортиментом пластиковых бутылок, капсул, крышек и ручек для упаковки.",
+        heroTitle: "Мир бутылок и <span>ПЭТ-преформы.</span>",
+        heroDesc: "Ознакомьтесь с ассортиментом пластиковых бутылок, ПЭТ-преформы, крышек и ручек для упаковки.",
         heroBtn: "Смотреть продукцию →",
         stat1: "Видов продукции",
         stat2: "Поддерживаемых языка",
@@ -944,7 +945,7 @@ const translations = {
         productsTitle: "Наша продукция",
         productsDesc: "Ознакомьтесь со всем ассортиментом.",
         filterAll: "Все",
-        filterCapsule: "Пэт-преформы",
+        filterCapsule: "ПЭТ-преформы",
         filterBottle: "Бутылки",
         filterCap: "Крышки",
         filterHandle: "Ручки",
@@ -966,8 +967,8 @@ const translations = {
         navProducts: "Products",
         navVideo: "Video",
         heroLabel: "Dream Plast Industry",
-        heroTitle: "World of bottles and <span>capsules.</span>",
-        heroDesc: "Explore plastic bottles, capsules, caps, and handles for modern packaging.",
+        heroTitle: "World of bottles and <span>ПЭТ-преформы.</span>",
+        heroDesc: "Explore plastic bottles, ПЭТ-преформы, caps, and handles for modern packaging.",
         heroBtn: "View products →",
         stat1: "Product types",
         stat2: "Supported languages",
@@ -975,8 +976,8 @@ const translations = {
         productsTitle: "Our Products",
         productsDesc: "Explore the full product range.",
         filterAll: "All",
+        filterCapsule: "ПЭТ-преформы",
         filterBottle: "Bottles",
-        filterCapsule: "Capsules",
         filterCap: "Caps",
         filterHandle: "Handles",
         videoTitle: "Video Gallery",
