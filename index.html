@@ -227,7 +227,7 @@ button {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(6px);
     color: white;
     font-size: 22px;
@@ -239,7 +239,7 @@ button {
 }
 
 .hero-arrow:hover {
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.55);
     transform: translateY(-50%) scale(1.08);
 }
 
@@ -249,14 +249,14 @@ button {
 .hero-slide-box {
     position: relative;
     z-index: 2;
-    width: 240px;
-    height: 270px;
+    width: 260px;
+    height: 290px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     transition: transform 0.45s ease, opacity 0.3s ease;
-    transform: rotate(-8deg) scale(1);
+    transform: rotate(-6deg) scale(1);
     opacity: 1;
 }
 
@@ -266,16 +266,18 @@ button {
 }
 
 .hero-slide-box img {
-    width: 210px;
-    height: 210px;
+    width: 220px;
+    height: 220px;
     object-fit: contain;
     border-radius: 20px;
-    filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.28));
+    filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.3));
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
 }
 
 .hero-slide-title {
     margin-top: 12px;
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(6px);
     color: #ffffff;
     padding: 6px 16px;
@@ -415,6 +417,8 @@ button {
     height: 100%;
     object-fit: contain;
     border-radius: 12px;
+    background: #fff;
+    padding: 5px;
 }
 
 .product-info {
@@ -692,11 +696,11 @@ footer .logo {
             </span>
 
             <h1 data-i="heroTitle">
-                Мир <span>Пэт-преформ</span> и бутылок.
+                Мир <span>Пэт-преформы</span> и бутылок.
             </h1>
 
             <p class="hero-description" data-i="heroDesc">
-                Ознакомьтесь с ассортиментом Пэт-преформ, бутылок, крышек и ручек для упаковки.
+                Ознакомьтесь с ассортиментом Пэт-преформы, бутылок, крышек и ручек для упаковки.
             </p>
 
             <a href="#products" class="primary-btn" data-i="heroBtn">
@@ -708,8 +712,8 @@ footer .logo {
             <button type="button" class="hero-arrow prev" id="heroPrev" title="Oldingi">&#8249;</button>
 
             <div class="hero-slide-box" id="heroSlideBox">
-                <img id="heroSlideImg" src="" alt="Пэт-преформ">
-                <span class="hero-slide-title" id="heroSlideTitle">Пэт-преформ</span>
+                <img id="heroSlideImg" src="" alt="Пэт-преформы">
+                <span class="hero-slide-title" id="heroSlideTitle">Пэт-преформы</span>
             </div>
 
             <button type="button" class="hero-arrow next" id="heroNext" title="Keyingi">&#8250;</button>
@@ -826,19 +830,19 @@ let currentFilter = "all";
 
 const heroSlides = [
     {
-        img: "",
+        img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
         title: "Пэт-преформы"
     },
     {
-        img: "",
+        img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80",
         title: "Бутылки"
     },
     {
-        img: "",
+        img: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&q=80",
         title: "Крышки"
     },
     {
-        img: "",
+        img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80",
         title: "Ручки"
     }
 ];
@@ -853,7 +857,7 @@ const products = [
         description: "Высокоточные Пэт-преформы из первичного ПЭТ-сырья для выдува бутылок.",
         material: "Первичный ПЭТ",
         usage: "Бутылки для воды, напитков и масла",
-        img: ""
+        img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80"
     },
     {
         id: 2,
@@ -864,7 +868,7 @@ const products = [
         description: "Лёгкая и прочная ПЭТ-тара для газированных и негазированных напитков.",
         material: "Первичный ПЭТ",
         usage: "Вода и прохладительные напитки",
-        img: ""
+        img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80"
     },
     {
         id: 3,
@@ -875,7 +879,7 @@ const products = [
         description: "Удобная тара с ручкой для чистой питьевой воды и растительного масла.",
         material: "ПЭТ / HDPE",
         usage: "Вода и масличные продукты",
-        img: ""
+        img: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80"
     },
     {
         id: 4,
@@ -886,7 +890,7 @@ const products = [
         description: "Герметичная винтовая крышка с контрольным кольцом первого вскрытия.",
         material: "HDPE",
         usage: "Газированные и негазированные напитки",
-        img: ""
+        img: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&q=80"
     },
     {
         id: 5,
@@ -897,7 +901,7 @@ const products = [
         description: "Прочная пластиковая ручка для удобной и безопасной переноски канистр.",
         material: "HDPE / PP",
         usage: "Канистры 5 L и 10 L",
-        img: ""
+        img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80"
     }
 ];
 
