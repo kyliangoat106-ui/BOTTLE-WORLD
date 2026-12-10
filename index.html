@@ -404,6 +404,9 @@ button {
     align-items: center;
     justify-content: center;
     padding: 15px;
+    color: var(--muted);
+    font-weight: bold;
+    font-size: 14px;
 }
 
 .product-image img {
@@ -1004,7 +1007,13 @@ const heroSlideTitle = document.getElementById("heroSlideTitle");
 
 function setHeroSlideContent() {
     const slide = heroSlides[slideIndex] || { img: "", title: "" };
-    heroSlideImg.src = slide.img;
+    if (slide.img) {
+        heroSlideImg.src = slide.img;
+        heroSlideImg.style.display = "block";
+    } else {
+        heroSlideImg.removeAttribute("src");
+        heroSlideImg.style.display = "none";
+    }
     heroSlideImg.alt = slide.title;
     heroSlideTitle.textContent = slide.title;
 }
@@ -1040,7 +1049,7 @@ function renderProducts() {
     productsContainer.innerHTML = filtered.map(item => `
         <div class="product-card">
             <div class="product-image">
-                <img src="${item.img}" alt="${item.title}">
+                ${item.img ? `<img src="${item.img}" alt="${item.title}">` : `<span>${item.type}</span>`}
             </div>
             <div class="product-info">
                 <div class="product-type">${item.type}</div>
