@@ -671,7 +671,7 @@ footer .logo {
             <a href="#home" data-i="navHome">Bosh sahifa</a>
             <a href="#about" data-i="navAbout">Biz haqimizda</a>
             <a href="#products" data-i="navProducts">Mahsulotlar</a>
-            <a href="#video" data-i="navVideo">Video</a>
+            <a href="#contact" data-i="navcontact">contact</a>
         </nav>
 
         <div class="nav-actions">
@@ -765,6 +765,53 @@ footer .logo {
     </div>
 
     <div class="products" id="productsContainer"></div>
+</section>
+        <input type="file" id="videoInput" accept="video/*">
+        <p class="video-note" data-i="videoNote">Видео воспроизводится только в вашем браузере.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="contact-heading">
+            <h2 data-i="contactTitle">Контакты</h2>
+            <p data-i="contactDesc">Свяжитесь с нами по вопросам оптовых поставок ПЭТ-преформ, бутылок и крышек.</p>
+        </div>
+
+        <div class="contact-grid"><br>
+            <div class="contact-card"><br>
+                <div class="contact-item"><br>
+                    <span data-i="contactPhoneLabel">Телефон</span>
+                    <a href="tel:+998974474148">+998 (97) 447-41-48</a>
+                </div>
+                <div class="contact-item"><br>
+                    <span data-i="contactEmailLabel">Email</span>
+                    <a href="ilyosfayzullayev@gmail.com">info@dreamplast.uz</a>
+                </div>
+                <div class="contact-item"><br>
+                    <span data-i="contactAddressLabel">Адрес</span
+                    <strong data-i="contactAddress">Узбекистан, Ташкент</strong>
+                </div><br>
+            </div><br>
+
+            <form class="contact-form" id="contactForm">
+                <div class="field">
+                    <input type="text" id="contactName" placeholder="Ваше имя" required><br>
+                </div>
+                <div class="field">
+                    <input type="tel" id="contactPhone" placeholder="Телефон или Telegram" required>
+                </div>
+                <div class="field">
+                    <textarea id="contactMessage" placeholder="Сообщение / заказ" required></textarea>
+                </div>
+                <button type="submit" class="primary-btn" id="contactSubmit">Отправить</button>
+                <div class="contact-status" id="contactStatus"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
 <!-- ABOUT -->
 <section class="section container" id="about">
     <div class="section-heading">
@@ -1184,7 +1231,7 @@ const productsData = [
         category: "bottle",
         img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=500&q=80",
         type: { ru: "Бутылка", uz: "Baklashka", en: "Bottle" },
-        name: { ru: "ПЭТ-бутылка 0.5 л", uz: "PET-baklashka 0.5 l", en: "PET Bottle 0.5L " },
+        name: { ru: "ПЭТ-бутылка 0.5 л", uz: "PET-baklashka 0.5 l", en: "PET Bottle 0.5 L" },
         desc: { ru: "Прозрачная и лёгкая бутылка высокой прочности.", uz: "Shaffof va yengil, yuqori mustahkamlikka ega baklashka.", en: "Clear, lightweight, high-strength bottle." },
         volume: "0.5 л / 1.0 л / 1.5 л",
         material: "Пищевой ПЭТ",
